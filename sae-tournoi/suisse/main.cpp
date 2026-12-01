@@ -1,10 +1,10 @@
-#include <algorithm>
-#include <cctype>
-#include <cstdlib>
-#include <iostream>
-#include <limits>
-#include <string>
-#include <vector>
+#include <algorithm> // trier les classements avec sort
+#include <cctype> // convertir des lettres en minuscules avec tolower.
+#include <cstdlib> // utiliser abs pour calculer un écart
+#include <iostream> //lire et afficher du texte avec cin et cout
+#include <limits> // obtenir une très grande valeur initiale avec numeric_limits
+#include <string> // manipuler les noms et les lignes de texte
+#include <vector> // stocker des joueurs, actions et classements dans des tableaux redimensionnables
 
 using namespace std;
 
@@ -12,7 +12,7 @@ struct Joueur { string nom; int points = 0; int victoires = 0; };
 struct Action { string nom; int choix; };
 enum Jeu { PFC, DES, PILE_FACE };
 
-// cebqu'in lit dans le fichier pour un jeu :joueurs,actions et les tirages de pièce
+// ce qu'on lit dans le fichier pour un jeu :joueurs,actions et les tirages de pièce
 struct Tournoi {
     Jeu jeu = PFC;
     bool jeuLu = false;
@@ -21,9 +21,9 @@ struct Tournoi {
     vector<int> resultats;
 };
 
-// Enlève les espaces et les tabulations au début et à la fin d'un texte
+// Enlèver les espaces et les tabulations au début et à la fin d'un texte
 string enleverEspaces(const string& s) {
-    size_t debut = s.find_first_not_of(" \t\r\n");
+    size_t debut = s.find_first_not_of(" \t\r\n"); // séquences d'échappement
     if (debut == string::npos) return "";
     return s.substr(debut, s.find_last_not_of(" \t\r\n") - debut + 1);
 }
@@ -58,7 +58,7 @@ int gagnantPFC(int a, int b) {
     return -1;
 }
 
-// Lit une ligne du fichier et la range
+// Lit une ligne du fichier et la range , recherche la dernière occurrence avec rfind
 void lireUneLigne(Tournoi& t, const string& ligne) {
     if (ligne.rfind("Joueur:", 0) == 0) {
         t.joueurs.push_back({enleverEspaces(ligne.substr(7)), 0, 0});
@@ -109,7 +109,7 @@ void jouerTournoi(Tournoi& t, vector<vector<Joueur>>& classements) {
             }
             // Mtn deux joueurs sont dans une paire
             dejaApparie[a] = dejaApparie[b] = true;
-            // On lit les actions des deux joueurs, dans l'ordre du fichier ttxt
+            // On lit les actions des deux joueurs, dans l'ordre du fichier de l'entrée txt
             const Action& x = t.actions[prochaineAction++];
             const Action& y = t.actions[prochaineAction++];
             // Pile ou face : on lit aussi le tirage de la pièce
@@ -183,7 +183,7 @@ int main() {
                 jeux.push_back(tournoi.jeu);
                 tournoi = Tournoi();
             }
-            lireTypeDeJeu(ligne.substr(4), tournoi.jeu);
+            lireTypeDeJeu(ligne.substr(4), tournoi.jeu); // extraire une sous-chaîne
             tournoi.jeuLu = true;
         } else {
             lireUneLigne(tournoi, ligne);
